@@ -39,18 +39,18 @@ class GithubOAuthAuthenticator:
 
     async def authenticate(self, code: str) -> str:
         """
-                Exchange the authorization code for an access token.
-        
-                This method sends a POST request to GitHub's token endpoint with the
-                provided authorization code, client ID, and client secret to obtain
-                an access token.
-        
-                Args:
-                    code (str): The authorization code received from GitHub.
-        
-                Returns:
-                    str: The access token received from GitHub.
-                """
+        Exchange the authorization code for an access token.
+
+        This method sends a POST request to GitHub's token endpoint with the
+        provided authorization code, client ID, and client secret to obtain
+        an access token.
+
+        Args:
+            code (str): The authorization code received from GitHub.
+
+        Returns:
+            str: The access token received from GitHub.
+        """
         try:
             response = await self._http.post(
                 self._TOKEN_URL,
@@ -72,7 +72,7 @@ class GithubOAuthAuthenticator:
             raise AuthenticateException("Error to exchange code for token.") from e
 
         access_token = data.get("access_token")
-        
+
         if not access_token:
             raise AuthenticateException("Github error to return access token.")
 
