@@ -8,7 +8,7 @@ from secrets import compare_digest
 from app.domain.exceptions import AuthenticateException
 from app.domain.repositories.user_repository import UserRepository
 from app.domain.entities.user import User
-from app.core import settings
+from app.core import settings  
 
 
 class GithubAuthenticateUseCase:
@@ -19,8 +19,8 @@ class GithubAuthenticateUseCase:
         self._token_issuer = token_issuer
         self._token_encryptor = token_encryptor
 
-    async def execute(self, code = str, state = str, state_cookie = str) -> str:
-        if not state_cookie or not compare_digest(state, state_cookie):
+    async def execute(self, code = str, state = str, state_from_cookie = str) -> str:
+        if not state_from_cookie or not compare_digest(state, state_from_cookie):
             raise AuthenticateException("Invalid state.")
 
         access_token = await self._github_authenticator.authenticate(code)

@@ -1,0 +1,3 @@
+class AuthController:
+    def login(self):
+        ...
